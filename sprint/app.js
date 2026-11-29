@@ -97,9 +97,9 @@
     link: { label: 'Open Upwork messages', href: 'https://www.upwork.com/ab/messages/rooms/' }
   });
 
-  const record = (k, pack, note, n = 5) => ({
+  const record = (k, pack, note, n = 5, kind = 'short ') => ({
     id: `${k}-record`,
-    title: `Record ${n} short videos`,
+    title: `Record ${n} ${kind}videos`,
     mins: n * 9,
     where: 'Computer',
     note,
@@ -115,9 +115,9 @@
     link: { label: 'Open Loom', href: 'https://www.loom.com/' }
   });
 
-  const send = (k, n = 5) => ({
+  const send = (k, n = 5, kind = '') => ({
     id: `${k}-send`,
-    title: `Send the ${n} videos`,
+    title: `Send the ${n} ${kind}videos`,
     mins: 15,
     where: 'Computer',
     from: 'Saraev',
@@ -165,8 +165,8 @@
     {
       d: '2026-11-30', name: 'Mon Nov 30', short: 'Mon', stop: true,
       steps: [
-        record('mon', 'It is <b>first-batch-nov29.zip</b>, already in our OpenBot chat.', 'Skip deck 5 (garage door). It has a generic name, is open 24 hours and has no website, so it may be a call center. Record decks 1 to 4 only.', 4),
-        send('mon', 4),
+        record('mon', 'I post it at 3:30 PM as a zip. Upwork jobs come first because new jobs fill up fast.'),
+        send('mon'),
         {
           id: 'mon-warm',
           title: 'Text 3 people you know',
@@ -182,6 +182,8 @@
           scripts: [T.warmOwner, T.warmIntro],
           adds: { texts: 3 }
         },
+        record('monb', 'This one is <b>first-batch-nov29.zip</b>, already in our OpenBot chat.', 'Skip deck 5 (garage door). It has a generic name, is open 24 hours and has no website, so it may be a call center. Record decks 1 to 4 only.', 4, 'local shop '),
+        send('monb', 4, 'local shop '),
         {
           id: 'mon-tax',
           carry: true,
@@ -215,7 +217,7 @@
       steps: [
         check('tue'),
         walk('tue', 5),
-        record('tue', 'I post it at 3:30 PM.'),
+        record('tue', 'I post it at 3:30 PM as a zip.'),
         send('tue'),
         {
           id: 'tue-warm',
@@ -263,7 +265,7 @@
       d: '2026-12-02', name: 'Wed Dec 2', short: 'Wed', stop: true,
       steps: [
         check('wed'),
-        record('wed', 'I post it at 3:30 PM.'),
+        record('wed', 'I post it at 3:30 PM as a zip.'),
         send('wed'),
         {
           id: 'wed-offer',
@@ -298,7 +300,7 @@
       steps: [
         check('thu'),
         walk('thu', 5),
-        record('thu', 'I post it at 3:30 PM.'),
+        record('thu', 'I post it at 3:30 PM as a zip.'),
         send('thu'),
         {
           id: 'thu-follow',
@@ -331,7 +333,7 @@
       d: '2026-12-04', name: 'Fri Dec 4', short: 'Fri', stop: true,
       steps: [
         check('fri'),
-        record('fri', 'I post it at 3:30 PM.'),
+        record('fri', 'I post it at 3:30 PM as a zip.'),
         send('fri'),
         {
           id: 'fri-live',
@@ -352,7 +354,7 @@
       d: '2026-12-05', name: 'Sat Dec 5', short: 'Sat',
       steps: [
         check('sat'),
-        record('sat', 'I post it at 10 AM.'),
+        record('sat', 'I post it at 10 AM as a zip.'),
         send('sat'),
         walk('sat', 10),
         {
