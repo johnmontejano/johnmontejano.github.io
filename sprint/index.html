@@ -5,338 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F4F5F7">
-  <title>First Client Sprint (Nov 28 to Dec 5)</title>
+  <title>First client by Dec 5</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-  <div class="shell">
-    <!-- Left Navigation Rail (Desktop) / Bottom Tab Bar (Phone) -->
-    <aside class="rail" aria-label="Primary navigation">
-      <div class="rail__brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect width="24" height="24" rx="6" fill="#174BE6"/>
-            <rect x="5" y="5" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
-            <rect x="13" y="5" width="6" height="6" rx="1.5" fill="#FFFFFF" fill-opacity="0.45"/>
-            <rect x="5" y="13" width="6" height="6" rx="1.5" fill="#FFFFFF" fill-opacity="0.45"/>
-            <rect x="13" y="13" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
-          </svg>
-        </span>
-        <div class="brand-text">
-          <span class="brand-name">Sprint Desk</span>
-          <span class="brand-dates">Nov 28 to Dec 5</span>
-        </div>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1 class="top__goal">First client by Dec&nbsp;5</h1>
+        <p class="top__meta" id="topMeta"></p>
       </div>
+      <div class="goal-pill" id="goalPill" aria-live="polite"></div>
+    </header>
 
-      <nav class="nav" role="tablist" aria-label="Dashboard views">
-        <button class="nav__item is-active" type="button" role="tab" aria-selected="true" data-tab="today">
-          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="14" height="13" rx="2"/>
-            <path d="M7 2.5v3M13 2.5v3M3 8.5h14"/>
-            <path d="M7.5 12.5l1.7 1.7 3.3-3.4"/>
-          </svg>
-          <span>Today</span>
-        </button>
+    <div id="strip"></div>
 
-        <button class="nav__item" type="button" role="tab" aria-selected="false" data-tab="queue">
-          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="4.5" width="11" height="11" rx="2"/>
-            <path d="M13.5 8.2l4-2.2v8l-4-2.2"/>
-          </svg>
-          <span>Queue</span>
-          <span class="nav__badge" id="navQueueBadge">5</span>
-        </button>
+    <main id="runner" aria-live="polite"></main>
 
-        <button class="nav__item" type="button" role="tab" aria-selected="false" data-tab="week">
-          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h9"/>
-          </svg>
-          <span>Week</span>
-        </button>
+    <section id="replyEntry"></section>
 
-        <button class="nav__item" type="button" role="tab" aria-selected="false" data-tab="scripts">
-          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 16 14.5H8.5L4.5 17v-2.5H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5z"/>
-          </svg>
-          <span>Scripts</span>
-        </button>
-      </nav>
+    <details class="fold" id="foldToday">
+      <summary><span id="foldTodayLabel">All steps for today</span><span class="fold__count" id="foldTodayCount"></span></summary>
+      <ol class="step-index" id="stepIndex"></ol>
+    </details>
 
-      <div class="rail__foot">
-        <div class="rail__rule">
-          <span class="mono-tag">PT</span>
-          <span>Sun off · Mon/Wed/Fri stop 6 PM</span>
-        </div>
-        <div class="rail__actions">
-          <button type="button" class="text-btn" id="btnExport">Export data</button>
-          <button type="button" class="text-btn" id="btnImport">Import</button>
-          <input type="file" id="importFile" accept="application/json" hidden>
-        </div>
+    <details class="fold" id="foldWeek">
+      <summary><span>The whole week</span><span class="fold__count" id="foldWeekCount"></span></summary>
+      <div class="week" id="weekList"></div>
+      <dl class="stats" id="stats"></dl>
+    </details>
+
+    <details class="fold">
+      <summary><span>Prices, rules and sources</span></summary>
+      <div class="fold__body">
+        <h3 class="mini-head">What you charge right now</h3>
+        <dl class="prices">
+          <div><dt>Free week, then keep it running</dt><dd>$99 / mo</dd></div>
+          <div><dt>AI chatbot (Upwork, Fiverr)</dt><dd>$75 / $150 / $300</dd></div>
+          <div><dt>AI receptionist (Upwork)</dt><dd>$100 / $250 / $500</dd></div>
+          <div><dt>Upwork hourly</dt><dd>$27.50 / hr</dd></div>
+        </dl>
+        <p class="fine">Raise prices after 2 five-star reviews.</p>
+        <h3 class="mini-head">Never</h3>
+        <ul class="never">
+          <li>Take Upwork or Fiverr payments outside the platform.</li>
+          <li>Send fake Loom links, fake personal videos or fake inquiries.</li>
+          <li>Look up an owner's personal phone or address. Public business contacts only.</li>
+          <li>Claim reviews or rankings you don't have.</li>
+          <li>Pitch anyone tied to your day job.</li>
+          <li>Work on Sunday. Work past 6 PM on Mon, Wed or Fri.</li>
+        </ul>
+        <h3 class="mini-head">Where the steps come from</h3>
+        <dl class="sources">
+          <div><dt>Koerner</dt><dd>Pick shops with great ratings and no owner replies. Record a short video about their own business. Add one guess they can correct.</dd></div>
+          <div><dt>Saraev</dt><dd>Send a lot, keep it short, end with "happy to start small." Check the right video goes to the right person.</dd></div>
+          <div><dt>Herk</dt><dd>Start with people who trust you. Ask about the boring work. Offer one free small build, then ask to keep it paid, then a review, then a referral.</dd></div>
+          <div><dt>Brennan</dt><dd>Show it working on their own business. Ask what one new customer is worth before you price it.</dd></div>
+          <div><dt>Ramshaw</dt><dd>After a call, send a clear one-page plan the same day. His fake Loom trick is left out.</dd></div>
+          <div><dt>Blackman</dt><dd>Walk into local shops and ask for the owner. Offer it free first and say the price up front. Sell one simple thing. His mass cold email and paid ads are left out.</dd></div>
+        </dl>
+        <p class="fine">Every income number in those videos is the creator's own claim.</p>
       </div>
-    </aside>
+    </details>
 
-    <!-- Main Workspace -->
-    <main class="main" id="main">
-      <!-- Top Bar (Status pill is read-only to prevent accidental taps) -->
-      <header class="topbar">
-        <div class="topbar__left">
-          <h1 class="page-title">First client by Dec&nbsp;5</h1>
-          <p class="page-meta" id="headerMeta"></p>
-        </div>
-        <div class="topbar__right">
-          <div class="won-status" id="wonStatus" aria-live="polite">
-            <span class="won-status__dot" aria-hidden="true"></span>
-            <span id="wonStatusText">0 / 1 won</span>
-          </div>
-        </div>
-      </header>
-
-      <!-- TAB 1: TODAY -->
-      <section class="view is-active" id="view-today" role="tabpanel">
-        <!-- Compact Signature Sprint Pace Strip (Single source of truth for Videos) -->
-        <div class="pace-panel">
-          <div class="pace-panel__top">
-            <div class="pace-metric">
-              <span class="pace-metric__value" id="paceVideos">0</span>
-              <span class="pace-metric__goal">/ 35 Looms</span>
-              <span class="pace-metric__blocks" id="paceSummary">0/7 blocks</span>
-            </div>
-            <div class="pace-controls">
-              <button type="button" class="btn-icon" id="btnDecVideo" aria-label="Remove one logged video">−</button>
-              <button type="button" class="btn-primary" id="btnQuickVideo">
-                <svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                  <path d="M8 3.5v9M3.5 8h9"/>
-                </svg>
-                <span>Log video</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="segments" id="videoSegments" aria-label="Weekly video progress across 7 blocks of 5 videos"></div>
-        </div>
-
-        <!-- Interactive 8-Day Timetable Strip (with right-edge scroll cue on phone) -->
-        <div class="strip-shell">
-          <div class="strip-wrap" id="stripWrap">
-            <div class="day-strip" id="dayStrip" role="listbox" aria-label="Sprint days from Nov 28 to Dec 5"></div>
-          </div>
-        </div>
-
-        <!-- Contextual Single-Line Banner -->
-        <div class="context-bar" id="contextBar" hidden></div>
-
-        <!-- Two-Column Workspace on Desktop, Clean Stack on Phone -->
-        <div class="today-grid">
-          <!-- Selected Day Checklist -->
-          <div class="panel">
-            <div class="panel__head">
-              <div>
-                <h2 class="panel__title" id="dayHeading">Sat Nov 28</h2>
-                <p class="panel__sub" id="dayFocus"></p>
-              </div>
-              <div class="panel__head-right">
-                <span class="count-pill" id="dayProgress">0 / 0</span>
-                <button type="button" class="return-btn" id="btnJumpToday" hidden>Back to Sat</button>
-              </div>
-            </div>
-
-            <div class="task-list" id="todayTasks"></div>
-
-            <form class="add-task" id="addTaskForm">
-              <input type="text" id="addTaskInput" placeholder="Add a task for this day" maxlength="120" autocomplete="off">
-              <button type="submit" class="btn-secondary">Add</button>
-            </form>
-          </div>
-
-          <!-- Outreach Scoreboard (Deduplicated: 2x2 funnel + dedicated Clients Won row) -->
-          <div class="panel">
-            <div class="panel__head">
-              <div>
-                <h2 class="panel__title">Outreach funnel</h2>
-              </div>
-              <button type="button" class="ghost-btn" id="btnResetCounters">Reset</button>
-            </div>
-            <div class="counter-grid" id="counterGrid"></div>
-            <div class="won-row" id="wonRow"></div>
-          </div>
-        </div>
-
-        <!-- Mobile Backup Row (Quiet utility links matching desktop rail) -->
-        <div class="mobile-foot">
-          <button type="button" class="text-btn" id="btnExportMobile">Export progress</button>
-          <span class="mobile-foot__sep" aria-hidden="true">·</span>
-          <button type="button" class="text-btn" id="btnImportMobile">Import backup</button>
-        </div>
-      </section>
-
-      <!-- TAB 2: QUEUE -->
-      <section class="view" id="view-queue" role="tabpanel" hidden>
-        <div class="queue-layout">
-          <div class="panel">
-            <div class="panel__head">
-              <div>
-                <h2 class="panel__title">Batch 1: ready to record</h2>
-                <p class="panel__sub">5 San Jose shops in first-batch-nov29.zip · marking Sent adds +1 Loom</p>
-              </div>
-              <span class="count-pill" id="batchProgress">0 / 5 sent</span>
-            </div>
-            <div class="batch-list" id="batchList"></div>
-          </div>
-
-          <div class="queue-side">
-            <div class="panel">
-              <div class="panel__head">
-                <div>
-                  <h2 class="panel__title">Daily schedule loop</h2>
-                  <p class="panel__sub" id="loopStatusSub">Mon–Fri schedule (Sat queue lands at 10 AM)</p>
-                </div>
-              </div>
-              <div class="timetable" id="dailyLoop"></div>
-            </div>
-
-            <div class="panel">
-              <div class="panel__head">
-                <div>
-                  <h2 class="panel__title">Sandbox demo checklist</h2>
-                  <p class="panel__sub">AI concierge close loop (Koerner / Brennan)</p>
-                </div>
-              </div>
-              <ol class="rule-list">
-                <li>Demo on a sandbox of <strong>their</strong> site, never another trade.</li>
-                <li>Test 5 real customer questions live (cost, timing, specs, handoff).</li>
-                <li>Capture name + phone when unsure; never shrug "call the store."</li>
-                <li>Before pricing, check Google Analytics traffic and what 1 lead is worth.</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: WEEK -->
-      <section class="view" id="view-week" role="tabpanel" hidden>
-        <div class="panel">
-          <div class="panel__head">
-            <div>
-              <h2 class="panel__title">7-day sprint roadmap</h2>
-              <p class="panel__sub">Nov 28 to Dec 5 · Sunday off · Mon, Wed, Fri stop at 6 PM PT</p>
-            </div>
-            <span class="count-pill" id="weekProgress">0 / 0 tasks</span>
-          </div>
-          <div class="week-list" id="weekList"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: SCRIPTS & PLAYBOOK -->
-      <section class="view" id="view-scripts" role="tabpanel" hidden>
-        <div class="scripts-toolbar">
-          <div class="name-fill">
-            <label for="prospectName" class="name-fill__label">Name</label>
-            <input type="text" id="prospectName" placeholder="Optional first name" maxlength="40" autocomplete="off">
-            <button type="button" class="name-fill__clear" id="btnClearName" aria-label="Clear name" hidden>×</button>
-          </div>
-          <div class="filter-row" id="scriptFilters" role="group" aria-label="Filter scripts by stage">
-            <button type="button" class="chip is-active" data-stage="all">All</button>
-            <button type="button" class="chip" data-stage="warm">Warm</button>
-            <button type="button" class="chip" data-stage="upwork">Upwork</button>
-            <button type="button" class="chip" data-stage="local">Local</button>
-          </div>
-          <div class="lang-toggle" role="group" aria-label="Script language">
-            <button type="button" class="seg-btn is-active" data-lang="en">English</button>
-            <button type="button" class="seg-btn" data-lang="es">Español</button>
-          </div>
-        </div>
-
-        <div class="scripts-jump">
-          <span class="scripts-jump__label" id="scriptsCount">9 scripts</span>
-          <a href="#playbookSection" class="scripts-jump__link">Jump to pricing &amp; rules</a>
-        </div>
-
-        <div class="scripts-grid" id="scriptsGrid"></div>
-
-        <h2 class="section-heading" id="playbookSection">Pricing &amp; playbook</h2>
-        <div class="playbook-grid">
-          <div class="panel">
-            <div class="panel__head">
-              <div>
-                <h2 class="panel__title">Starter pricing</h2>
-                <p class="panel__sub">Raise rates after 2 five-star reviews</p>
-              </div>
-            </div>
-            <div class="price-table">
-              <div class="price-row">
-                <span class="price-row__name">AI Chatbot</span>
-                <span class="price-row__val">$75 / $150 / $300</span>
-              </div>
-              <div class="price-row">
-                <span class="price-row__name">AI Receptionist</span>
-                <span class="price-row__val">$100 / $250 / $500</span>
-              </div>
-              <div class="price-row">
-                <span class="price-row__name">Upwork Hourly</span>
-                <span class="price-row__val">$27.50 / hr</span>
-              </div>
-              <div class="price-row">
-                <span class="price-row__name">Post-Pilot Upkeep</span>
-                <span class="price-row__val">$99 / mo starter</span>
-              </div>
-              <div class="price-row">
-                <span class="price-row__name">Proven Lead Retainer</span>
-                <span class="price-row__val">$300+ / mo (lead value)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">Six video rules</h2>
-            </div>
-            <ol class="rule-list">
-              <li>First line states their problem in their own words.</li>
-              <li>Show a scored audit or sandbox of their actual business (5 real trade questions).</li>
-              <li>Include one "what if" with an explicit guess they can correct.</li>
-              <li>Propose one concrete fix, a small first step, and one question.</li>
-              <li>Close with "Happy to start small." Honest beginner tone, no fake rank claims.</li>
-              <li>Volume beats polish: by video 5 to 15, you outperform most applicants.</li>
-            </ol>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">When someone replies</h2>
-            </div>
-            <ol class="rule-list">
-              <li>Offer a 15-minute call on Upwork with 2 to 3 open times.</li>
-              <li>On the call, listen first: pain, real traffic (Google Analytics), and value of 1 lead.</li>
-              <li>Same day: turn notes into a one-page scope with fixed milestones, deposit, and UTM/lead tracking.</li>
-              <li>After delivery: prove leads captured, price upkeep off lead value, then ask for a review.</li>
-            </ol>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <h2 class="panel__title">Hard guardrails</h2>
-            </div>
-            <ul class="guard-list">
-              <li>Never take Upwork or Fiverr payments off-platform.</li>
-              <li>Never send fake Loom links, fake personal videos, or fake test inquiries.</li>
-              <li>Use public business contact details only; never look up personal addresses or phones.</li>
-              <li>Never claim reviews or rankings you do not have.</li>
-              <li>Never name or target your employer.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
+    <footer class="foot">
+      <button type="button" class="link-btn" id="btnExport">Save a backup</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" id="btnImport">Load a backup</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <p class="fine">Progress is saved on this device only.</p>
+    </footer>
   </div>
 
-  <!-- Toast with optional Undo -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span id="toastText"></span>
     <button type="button" class="toast__undo" id="toastUndo" hidden>Undo</button>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
